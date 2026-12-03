@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#140217">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Safi">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <title>تثبيت تطبيق Safi للآيفون 📲 — HeartLink</title>
+    <meta name="description" content="تثبيت تطبيق Safi على أي آيفون بملء الشاشة وبأيقونة مخصصة — صُنع بكل حب عبر HeartLink">
+    <meta property="og:title" content="تطبيق Safi للآيفون 📲✨">
+    <meta property="og:description" content="ثبّتي تطبيق Safi على شاشة الآيفون الرئيسية بملء الشاشة وبضغطة واحدة 🤍">
+    <meta property="og:image" content="https://safi-birthday.vercel.app/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #3e053f;
+            --bg-bottom: #140217;
+            --rose: #ff69b4;
+            --magenta: #d600c4;
+            --gold: #ffd76b;
+            --gold-bright: #ffe8a3;
+            --glass-border: rgba(255, 255, 255, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: 'Cairo', sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(255, 105, 180, 0.24), transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(255, 215, 107, 0.14), transparent 48%),
+                linear-gradient(160deg, #27042b 0%, #480646 46%, #140217 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: max(22px, env(safe-area-inset-top)) 16px max(82px, env(safe-area-inset-bottom));
+        }
+
+        .install-shell {
+            width: min(100%, 460px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .app-hero-card {
+            position: relative;
+            padding: 26px 20px 24px;
+            border-radius: 34px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 105, 180, 0.2), transparent 52%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 215, 107, 0.34);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        .app-icon-frame {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 14px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1.5px solid rgba(255, 232, 163, 0.55);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.55),
+                0 0 32px rgba(255, 105, 180, 0.35);
+            background: #140217;
+        }
+
+        .app-icon-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .app-name {
+            margin: 0 0 4px;
+            font-family: 'Amiri', serif;
+            font-size: 2.15rem;
+            line-height: 1.1;
+            color: var(--gold);
+            text-shadow: 0 0 18px rgba(255, 215, 107, 0.45);
+        }
+
+        .app-sub {
+            margin: 0 0 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .app-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .app-badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 107, 0.28);
+        }
+
+        .safari-warning {
+            display: none;
+            margin: 0 0 14px;
+            padding: 13px 14px;
+            border-radius: 20px;
+            background: rgba(255, 180, 40, 0.14);
+            border: 1px solid rgba(255, 215, 107, 0.48);
+            text-align: right;
+            font-size: 12.8px;
+            font-weight: 800;
+            line-height: 1.7;
+            color: #fff4cf;
+        }
+
+        .safari-warning.show {
+            display: block;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 900;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 200ms ease, box-shadow 200ms ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d600c4 0%, #ff55a5 60%, #ff85c0 100%);
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(255, 46, 230, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e5a928 0%, #ffd76b 55%, #f5b93a 100%);
+            color: #290727;
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 26px rgba(255, 215, 107, 0.34);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-small {
+            padding: 9px 14px;
+            font-size: 12.5px;
+            margin-top: 8px;
+        }
+
+        .method-card {
+            padding: 20px 18px;
+            border-radius: 28px;
+            background: rgba(12, 2, 18, 0.44);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            text-align: right;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .method-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+
+        .method-tag {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(255, 105, 180, 0.24);
+            border: 1px solid rgba(255, 105, 180, 0.45);
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .steps-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 900;
+            color: #260425;
+            background: linear-gradient(135deg, #ffd76b, #ff9ed2);
+            margin-top: 2px;
+        }
+
+        .android-card {
+            display: none;
+        }
+
+        .android-card.show {
+            display: block;
+        }
+
+        .heartlink-credit {
+            position: fixed;
+            bottom: max(10px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 35;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background: rgba(16, 4, 22, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 215, 107, 0.3);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 11.5px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+        }
+
+        .heartlink-credit b {
+            color: var(--gold-bright);
+        }
+    </style>
+</head>
+<body>
+    <main class="install-shell">
+        <section class="app-hero-card">
+            <div class="app-icon-frame">
+                <img src="./icon-512.png" alt="أيقونة تطبيق Safi">
+            </div>
+            <h1 class="app-name">Safi</h1>
+            <p class="app-sub">تثبيت هدية صافي كتطبيق iOS حقيقي على أي آيفون 🤍</p>
+            <div class="app-badges">
+                <span class="app-badge">📱 أيقونة خاصة</span>
+                <span class="app-badge">✨ يفتح بملء الشاشة</span>
+                <span class="app-badge">♾️ لا ينتهي أبدًا</span>
+            </div>
+
+            <div id="inAppWarning" class="safari-warning" role="alert">
+                ⚠️ يبدو أنك فاتح الرابط من داخل تطبيق (واتساب / تليجرام / إنستغرام).
+                لتثبيت التطبيق على الآيفون، اضغط على زر <b>افتح في Safari</b> أو انسخ الرابط وافتحه في <b>Safari</b>:
+                <button class="btn btn-gold btn-small" type="button" onclick="copyInstallUrl()">نسخ الرابط لفتحه في Safari 📋</button>
+            </div>
+
+            <a class="btn btn-primary" href="./Safi.mobileconfig" id="iosProfileBtn">
+                تثبيت تطبيق Safi للآيفون (بملف iOS) 📲
+            </a>
+            <a class="btn btn-ghost" href="./" style="margin-top: 10px;">
+                فتح الهدية مباشرة في المتصفح 🎁✨
+            </a>
+        </section>
+
+        <section class="method-card">
+            <div class="method-header">
+                <h2 class="method-title">الطريقة الأولى: التثبيت عبر ملف الآيفون</h2>
+                <span class="method-tag">موصى به ⭐</span>
+            </div>
+            <ol class="steps-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <span>افتح الصفحة في <b>Safari</b> واضغط على زر <b>تثبيت تطبيق Safi للآيفون</b> أعلاه ثم اختر <b>السماح (Allow)</b>.</span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span>افتح <b>الإعدادات (Settings)</b> ← ستجد في الأعلى <b>تم تنزيل ملف التعريف (Profile Downloaded)</b> ← اضغط <b>تثبيت (Install)</b> وأدخل رمز القفل.</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span>تم! ستظهر أيقونة تطبيق <b>Safi</b> على شاشة الآيفون الرئيسية وتفتح الهدية بملء الشاشة بدون شريط Safari.</span>
+                </li>
+            </ol>
+        </section>
+
+        <section class="method-card">
+            <div class="method-header">
+                <h2 class="method-title">الطريقة الثانية: إضافة سريعة من Safari</h2>
+                <span class="method-tag">10 ثواني ⚡</span>
+            </div>
+            <ol class="steps-list">
+                <li>
+                    <span class="step-num">1</span>
+                    <span>افتح رابط الهدية <b>safi-birthday.vercel.app</b> في متصفح <b>Safari</b>.</span>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <span>اضغط على زر <b>المشاركة ⬆️</b> أسفل الشاشة ثم اختر <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b>.</span>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <span>اضغط <b>إضافة (Add)</b> — هيتثبت فورًا باسم <b>Safi</b> ونفس الأيقونة وبملء الشاشة.</span>
+                </li>
+            </ol>
+        </section>
+
+        <section id="androidCard" class="method-card android-card">
+            <div class="method-header">
+                <h2 class="method-title">تثبيت التطبيق للأندرويد</h2>
+                <span class="method-tag">ضغطة واحدة</span>
+            </div>
+            <button id="androidInstallBtn" class="btn btn-gold" type="button">تثبيت تطبيق Safi على الأندرويد 📲</button>
+        </section>
+    </main>
+
+    <a class="heartlink-credit" href="https://heartlinkeg.com/" target="_blank" rel="noopener noreferrer">
+        <span>صُنع بكل حب عبر</span>
+        <b>HeartLink ♥</b>
+    </a>
+
+    <script>
+        (function () {
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/i.test(ua);
+            const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Telegram|Snapchat|Line|Twitter|TikTok|CriOS|FxiOS|EdgiOS/i.test(ua);
+            const warn = document.getElementById('inAppWarning');
+            if (isIOS && isInApp && warn) {
+                warn.classList.add('show');
+            }
+
+            let deferredPrompt = null;
+            const androidCard = document.getElementById('androidCard');
+            const androidBtn = document.getElementById('androidInstallBtn');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                if (androidCard) androidCard.classList.add('show');
+            });
+
+            if (androidBtn) {
+                androidBtn.addEventListener('click', async () => {
+                    if (!deferredPrompt) return;
+                    deferredPrompt.prompt();
+                    await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                });
+            }
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {});
+                });
+            }
+        })();
+
+        function copyInstallUrl() {
+            const url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('تم نسخ الرابط ✅ افتحه الآن في متصفح Safari للتثبيت!');
+                }).catch(() => prompt('انسخ الرابط وافتحه في Safari:', url));
+            } else {
+                prompt('انسخ الرابط وافتحه في Safari:', url);
+            }
+        }
+    </script>
+</body>
+</html>
