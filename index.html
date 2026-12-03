@@ -8,7 +8,7 @@
     <meta name="description" content="هدية عيد ميلاد خاصة من محمد إلى صافي (صفصوفتي) ✨ — صُنع بكل حب عبر HeartLink">
     <meta property="og:title" content="Happy Birthday Safi 🎂✨">
     <meta property="og:description" content="هدية عيد ميلاد خاصة من محمد إلى صفصوفتي 🤍 — HeartLink">
-    <meta property="og:image" content="https://g.top4top.io/p_39887i47l1.jpg">
+    <meta property="og:image" content="https://safi-birthday.vercel.app/photo-01.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -113,58 +113,6 @@
             inset: 0;
             pointer-events: none;
             z-index: 1;
-        }
-
-        /* Floating Quick Audio Toggle Pill */
-        .floating-audio-pill {
-            position: fixed;
-            top: max(16px, env(safe-area-inset-top));
-            left: 14px;
-            z-index: 40;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 215, 107, 0.34);
-            background: rgba(20, 4, 24, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #fff;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
-            transition: transform 220ms var(--ios-spring), border-color 220ms ease;
-        }
-
-        .floating-audio-pill.visible {
-            display: inline-flex;
-        }
-
-        .floating-audio-pill:active {
-            transform: scale(0.95);
-        }
-
-        .floating-audio-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #ff69b4;
-            box-shadow: 0 0 10px #ff69b4;
-            animation: pulseDot 1.3s ease-in-out infinite;
-        }
-
-        .floating-audio-pill.paused .floating-audio-dot {
-            animation: none;
-            background: rgba(255, 255, 255, 0.45);
-            box-shadow: none;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.45); opacity: 0.65; }
         }
 
         /* Pages Container */
@@ -1249,12 +1197,6 @@
     <div class="lights" id="top-lights"></div>
     <canvas id="heart-canvas"></canvas>
 
-    <!-- Floating Quick Audio Control Pill -->
-    <button id="floatingAudioPill" class="floating-audio-pill" type="button" onclick="toggleActiveAudio()" aria-label="تشغيل أو إيقاف الموسيقى">
-        <span class="floating-audio-dot" aria-hidden="true"></span>
-        <span id="floatingAudioLabel">الموسيقى ⏸</span>
-    </button>
-
     <!-- Candle Page Audio (Preserved unchanged as requested) -->
     <audio id="bgAudio" loop preload="auto" playsinline>
         <source src="https://files.catbox.moe/7iczb9.mp4" type="audio/mp4">
@@ -1380,57 +1322,57 @@
             <div class="photo-gallery" id="photoGallery">
                 <div class="photo-card" data-photo-idx="0">
                     <span class="photo-num-chip">1 / 11</span>
-                    <img src="https://g.top4top.io/p_39887i47l1.jpg" alt="ذكرى محمد وصافي 1" loading="eager">
+                    <img src="./photo-01.jpg" alt="ذكرى محمد وصافي 1" loading="eager">
                     <p>كل لحظة معاكي بتبقى ذكرى محفورة في القلب يا صفصوفتي ❤️✨</p>
                 </div>
                 <div class="photo-card" data-photo-idx="1">
                     <span class="photo-num-chip">2 / 11</span>
-                    <img src="https://i.top4top.io/p_3988a9qzi1.jpg" alt="ذكرى محمد وصافي 2" loading="lazy">
+                    <img src="./photo-02.jpg" alt="ذكرى محمد وصافي 2" loading="lazy">
                     <p>ضحكتك لوحدها عيد، ووجودك أحلى هدية من ربنا 🥹♥️</p>
                 </div>
                 <div class="photo-card" data-photo-idx="2">
                     <span class="photo-num-chip">3 / 11</span>
-                    <img src="https://k.top4top.io/p_3988y9km91.jpg" alt="ذكرى محمد وصافي 3" loading="lazy">
+                    <img src="./photo-03.jpg" alt="ذكرى محمد وصافي 3" loading="lazy">
                     <p>معاكي كل حاجة في الدنيا بتبقى أهدى وأجمل 👑💖</p>
                 </div>
                 <div class="photo-card" data-photo-idx="3">
                     <span class="photo-num-chip">4 / 11</span>
-                    <img src="https://c.top4top.io/p_3988f195z1.jpg" alt="ذكرى محمد وصافي 4" loading="lazy">
+                    <img src="./photo-04.jpg" alt="ذكرى محمد وصافي 4" loading="lazy">
                     <p>إنتي الأمان والحتة الدافية اللي بتهوّن عليا أي يوم 🫂♥</p>
                 </div>
                 <div class="photo-card" data-photo-idx="4">
                     <span class="photo-num-chip">5 / 11</span>
-                    <img src="https://l.top4top.io/p_39882xkvt1.jpg" alt="ذكرى محمد وصافي 5" loading="lazy">
+                    <img src="./photo-05.jpg" alt="ذكرى محمد وصافي 5" loading="lazy">
                     <p>كل صورة لينا ليها حكاية، وكل حكاية بتفكرني إني محظوظ بيكي ✨❤️</p>
                 </div>
                 <div class="photo-card" data-photo-idx="5">
                     <span class="photo-num-chip">6 / 11</span>
-                    <img src="https://h.top4top.io/p_3988zm8ni1.jpg" alt="ذكرى محمد وصافي 6" loading="lazy">
+                    <img src="./photo-06.jpg" alt="ذكرى محمد وصافي 6" loading="lazy">
                     <p>بعشق تفاصيلك الصغيرة قبل الكبيرة يا أجمل صدفة في حياتي 🥰♥</p>
                 </div>
                 <div class="photo-card" data-photo-idx="6">
                     <span class="photo-num-chip">7 / 11</span>
-                    <img src="https://f.top4top.io/p_39880lf1m1.jpg" alt="ذكرى محمد وصافي 7" loading="lazy">
+                    <img src="./photo-07.jpg" alt="ذكرى محمد وصافي 7" loading="lazy">
                     <p>وجودك في حياتي هو المعنى الحلو لكل يوم بعيشه يا صفصف 🌏♥️</p>
                 </div>
                 <div class="photo-card" data-photo-idx="7">
                     <span class="photo-num-chip">8 / 11</span>
-                    <img src="https://b.top4top.io/p_39885iti31.jpg" alt="ذكرى محمد وصافي 8" loading="lazy">
+                    <img src="./photo-08.jpg" alt="ذكرى محمد وصافي 8" loading="lazy">
                     <p>إنتي الحلم اللي بتمناه وهفضل أدعي ربنا تفضلي ليا طول العمر 💍♥</p>
                 </div>
                 <div class="photo-card" data-photo-idx="8">
                     <span class="photo-num-chip">9 / 11</span>
-                    <img src="https://d.top4top.io/p_3988egkne1.jpg" alt="ذكرى محمد وصافي 9" loading="lazy">
+                    <img src="./photo-09.jpg" alt="ذكرى محمد وصافي 9" loading="lazy">
                     <p>ضحكنا وهزارنا وحتى نكدنا.. كل تفاصيلك معايا غير أي حد 🌚❤️</p>
                 </div>
                 <div class="photo-card" data-photo-idx="9">
                     <span class="photo-num-chip">10 / 11</span>
-                    <img src="https://j.top4top.io/p_39880a5vx1.jpg" alt="ذكرى محمد وصافي 10" loading="lazy">
+                    <img src="./photo-10.jpg" alt="ذكرى محمد وصافي 10" loading="lazy">
                     <p>كل سنة وإنتي منورة دنيتي ومالية قلبي فرحة يا نن عيوني 🥹💖</p>
                 </div>
                 <div class="photo-card" data-photo-idx="10">
                     <span class="photo-num-chip">11 / 11</span>
-                    <img src="https://a.top4top.io/p_3988hlboq1.jpg" alt="ذكرى محمد وصافي 11" loading="lazy">
+                    <img src="./photo-11.jpg" alt="ذكرى محمد وصافي 11" loading="lazy">
                     <p>ربنا ميحرمنيش منك أبداً وتفضلي معايا العمر كله يا ست البنات 🏡💍♥️</p>
                 </div>
             </div>
@@ -1506,10 +1448,6 @@
         const musicCurrentTime = document.getElementById('musicCurrentTime');
         const musicDurationTime = document.getElementById('musicDurationTime');
         const musicBarFill = document.getElementById('musicBarFill');
-        const floatingAudioPill = document.getElementById('floatingAudioPill');
-        const floatingAudioLabel = document.getElementById('floatingAudioLabel');
-
-        let activePhase = 'p1'; // 'p1' | 'p2' | 'p3' | 'p4'
 
         /* Top Festive Fairy Lights */
         const lightsContainer = document.getElementById('top-lights');
@@ -1570,24 +1508,6 @@
                     ? 'أغنيتنا الخاصة • اضغطي للتشغيل 🎵'
                     : 'شغّالة دلوقتي لصفصوفتي 🎶❤️';
             }
-
-            if (floatingAudioPill && floatingAudioLabel) {
-                const currentEl = activePhase === 'p2' ? bgAudio : birthdaySong;
-                const isPaused = !currentEl || currentEl.paused;
-                const labelBase = activePhase === 'p2' ? 'موسيقى الشمعة' : 'أغنية صفصوفتي';
-                floatingAudioLabel.textContent = labelBase + (isPaused ? ' ▶' : ' ⏸');
-                floatingAudioPill.classList.toggle('paused', isPaused);
-            }
-        }
-
-        function toggleActiveAudio() {
-            if (activePhase === 'p2') {
-                if (!bgAudio) return;
-                if (bgAudio.paused) bgAudio.play().then(syncAudioUI).catch(syncAudioUI);
-                else { bgAudio.pause(); syncAudioUI(); }
-                return;
-            }
-            toggleBirthdaySong();
         }
 
         function toggleBirthdaySong() {
@@ -1635,14 +1555,11 @@
         let giftIsOpening = false;
 
         function enterGiftContent() {
-            activePhase = 'p2';
             if (bgAudio && bgAudio.paused) {
-                bgAudio.play().then(syncAudioUI).catch(syncAudioUI);
+                bgAudio.play().catch(() => {});
             }
-            if (floatingAudioPill) floatingAudioPill.classList.add('visible');
             document.getElementById('p1').classList.remove('active');
             document.getElementById('p2').classList.add('active');
-            syncAudioUI();
             initMic();
         }
 
@@ -1654,10 +1571,7 @@
 
             /* Start candle song directly on user gesture for iOS Safari compatibility */
             if (bgAudio) {
-                bgAudio.play().then(() => {
-                    if (floatingAudioPill) floatingAudioPill.classList.add('visible');
-                    syncAudioUI();
-                }).catch(() => {});
+                bgAudio.play().catch(() => {});
             }
 
             setTimeout(() => {
@@ -1736,7 +1650,6 @@
         }
 
         function startBirthdayPage() {
-            activePhase = 'p3';
             updateBirthdayCounter();
             clearInterval(birthdayTimer);
             birthdayTimer = setInterval(updateBirthdayCounter, 1000);
@@ -1829,7 +1742,6 @@
         }
 
         function goToSignature() {
-            activePhase = 'p4';
             document.getElementById('p3').classList.remove('active');
             document.getElementById('p4').classList.add('active');
             if (typeof confetti === 'function') {
@@ -1844,7 +1756,6 @@
         }
 
         function backToMemories() {
-            activePhase = 'p3';
             document.getElementById('p4').classList.remove('active');
             document.getElementById('p3').classList.add('active');
             syncAudioUI();
